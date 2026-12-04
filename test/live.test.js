@@ -40,4 +40,22 @@ describe('live: RoboFlow test project', { skip: !live && 'set LIVE=1 (npm run te
       (error) => error.name === 'ExpiredAuthError' && /not valid or was revoked/.test(error.message),
     );
   });
+
+  it('turns a Zap on and off: adds and removes a Zapier webhook, and loads a sample', async () => {
+    const op = App.triggers.credits_low.operation; // a rare event, so nothing is sent while the test runs
+    const authData = { apiKey: key };
+    const targetUrl = 'https://hooks.zapier.com/hooks/standard/000000/roboflow-live-test/';
+    const sub = await appTester(op.performSubscribe, { authData, targetUrl });
+    try {
+      assert.match(sub.id, /^[0-9a-f-]{36}$/);
+      assert.ok(sub.signing_secret.length > 20);
+      const [sample] = await appTester(op.performList, { authData });
+      assert.equal(sample.type, 'credits.low');
+      console.log(`  sample: ${sample.type} (${sample.id.startsWith('00000000-') ? 'built' : 'recent'})`);
+    } finally {
+      assert.deepEqual(await appTester(op.performUnsubscribe, { authData, subscribeData: sub }), {});
+    }
+    // removing it again is fine (already gone)
+    assert.deepEqual(await appTester(op.performUnsubscribe, { authData, subscribeData: sub }), {});
+  });
 });
