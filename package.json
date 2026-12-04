@@ -1,0 +1,37 @@
+{
+  "name": "zapier-roboflowstudio",
+  "version": "0.1.0",
+  "description": "The RoboFlow Studio app for Zapier: start Zaps from orders, tickets and chats, answer customers, and update sheets.",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "RoboFlow Studio",
+    "email": "business@roboflows.studio",
+    "url": "https://roboflows.studio"
+  },
+  "homepage": "https://github.com/roboflowstudio/zapier-roboflowstudio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roboflowstudio/zapier-roboflowstudio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/roboflowstudio/zapier-roboflowstudio/issues"
+  },
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "validate": "zapier-platform validate --without-style"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "eslint": "^9.32.0",
+    "globals": "^16.3.0"
+  }
+}

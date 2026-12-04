@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+# Read-only token: CI never writes to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: 'npm ci'
+
+      - name: Run lint
+        run: 'npm run lint'
+
+      - name: Run the unit tests
+        run: 'npm test'
+
+      # Same CLI version as zapier-platform-core; no Zapier login in CI, so no server-side style checks
+      - name: Validate the app with the Zapier CLI
+        run: |
+          CORE_VERSION=$(node -p "require('./package.json').dependencies['zapier-platform-core']")
+          npx --yes -p "zapier-platform-cli@${CORE_VERSION}" zapier-platform validate --without-style
