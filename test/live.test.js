@@ -58,4 +58,39 @@ describe('live: RoboFlow test project', { skip: !live && 'set LIVE=1 (npm run te
     // removing it again is fine (already gone)
     assert.deepEqual(await appTester(op.performUnsubscribe, { authData, subscribeData: sub }), {});
   });
+
+  // Actions, checked without changing anything in the project and without messaging anyone
+  it('loads order fields and the sheet list from the project', async () => {
+    const authData = { apiKey: key };
+    const fields = await appTester(App.creates.create_order.operation.inputFields[1], { authData, inputData: {} });
+    assert.ok(fields.some((f) => f.key === 'status'));
+    assert.ok(!fields.some((f) => f.key === 'field__order_number' || f.key === 'field__platform'));
+    const sheets = await appTester(App.triggers.sheet_list.operation.perform, { authData });
+    assert.ok(sheets.length > 0 && !sheets.some((s) => s.id === 'orders'));
+    console.log(`  order fields: ${fields.length}, writable sheets: ${sheets.map((s) => s.id).join(', ')}`);
+  });
+
+  it('updates sheet rows only when they match: an unmatched row is reported, nothing is added', async () => {
+    const authData = { apiKey: key };
+    const [sheet] = await appTester(App.triggers.sheet_list.operation.perform, { authData });
+    const [keyField] = await appTester(App.creates.upsert_sheet_rows.operation.inputFields[1], { authData, inputData: { sheet: sheet.id } });
+    const column = Object.keys(keyField.choices)[0];
+    const marker = `zapier-live-test-${Date.now()}`;
+    const out = await appTester(App.creates.upsert_sheet_rows.operation.perform, {
+      authData,
+      inputData: { sheet: sheet.id, key: column, create_missing: 'no', rows: [{ [column]: marker }] },
+    });
+    assert.equal(out.created, 0);
+    assert.equal(out.updated, 0);
+    assert.equal(out.missing_count, 1);
+  });
+
+  it('chat and order actions reach RoboFlow and name a missing chat or order', async () => {
+    const authData = { apiKey: key };
+    const nobody = '00000000-0000-4000-8000-00000000ffff';
+    await assert.rejects(appTester(App.creates.hand_back_chat.operation.perform, { authData, inputData: { conversation_id: nobody } }),
+      (e) => JSON.parse(e.message).code === 'CONVERSATION_NOT_FOUND');
+    await assert.rejects(appTester(App.creates.update_order.operation.perform, { authData, inputData: { number: 'ZAPIERLIVETEST0', status: 'PENDING' } }),
+      (e) => JSON.parse(e.message).code === 'NOT_FOUND');
+  });
 });

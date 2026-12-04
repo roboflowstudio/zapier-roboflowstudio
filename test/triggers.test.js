@@ -49,8 +49,9 @@ afterEach(() => {
 
 describe('instant triggers (plan 2.4)', () => {
   it('has one instant trigger for each RoboFlow event', () => {
-    assert.deepEqual(Object.keys(App.triggers).sort(), Object.keys(EVENTS).sort());
-    for (const [key, trigger] of Object.entries(App.triggers)) {
+    const instant = Object.entries(App.triggers).filter(([, t]) => !t.display.hidden);
+    assert.deepEqual(instant.map(([key]) => key).sort(), Object.keys(EVENTS).sort());
+    for (const [key, trigger] of instant) {
       assert.equal(trigger.key, key);
       assert.equal(trigger.operation.type, 'hook');
       assert.match(trigger.display.description, /^Triggers when /, key);

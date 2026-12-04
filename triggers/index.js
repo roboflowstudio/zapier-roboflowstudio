@@ -30,4 +30,4 @@ const TRIGGERS = [
     description: 'Triggers when the AI credits run low or run out, or the AI stops replying for lack of credits.' },
 ].map(makeHookTrigger);
 
-module.exports = Object.fromEntries(TRIGGERS.map((t) => [t.key, t]));
+module.exports = Object.fromEntries([...TRIGGERS, require('./sheetList')].map((t) => [t.key, t]));
