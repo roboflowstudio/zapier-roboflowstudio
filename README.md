@@ -32,7 +32,11 @@ npm test
 npm run validate
 ```
 
-Tests never call RoboFlow or Zapier. For manual tests, put a key of a RoboFlow test project in a local `.env` as `ROBOFLOW_API_KEY` (git-ignored; never commit it).
+Tests never call RoboFlow or Zapier. To try the app against a real RoboFlow test project, put that project's key in a local `.env` as `ROBOFLOW_API_KEY` (git-ignored; never commit it) and run:
+
+```bash
+npm run test:live
+```
 
 API reference: [RoboFlow Studio docs, Public API v1](https://roboflows.studio/docs#api-v1).
 
