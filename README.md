@@ -17,6 +17,7 @@ The official [Zapier](https://zapier.com/) app for [RoboFlow Studio](https://rob
 
 - **Triggers:** start a Zap the moment an order or ticket is created or updated, a customer writes, a reply is sent, a chat is taken over or handed back, a comment arrives or credits run low. RoboFlow calls Zapier with signed webhooks, so Zaps start within seconds; calls without RoboFlow's signature are ignored.
 - **Actions:** answer a chat, take it over or hand it back, create and update orders and tickets with your own columns, and add or update up to 500 sheet rows at once (all saved, or none). Empty mapped values never wipe what is already in RoboFlow.
+- **Searches:** find an order or ticket by number, or a chat by ID; "find or create" makes the order or ticket only when it is not there yet.
 - **Sign-in:** one RoboFlow API key, made in RoboFlow Studio → Integrations → API keys.
 
 Each Zap's trigger counts as one connection on your RoboFlow plan.

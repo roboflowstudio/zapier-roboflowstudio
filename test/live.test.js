@@ -93,4 +93,23 @@ describe('live: RoboFlow test project', { skip: !live && 'set LIVE=1 (npm run te
     await assert.rejects(appTester(App.creates.update_order.operation.perform, { authData, inputData: { number: 'ZAPIERLIVETEST0', status: 'PENDING' } }),
       (e) => JSON.parse(e.message).code === 'NOT_FOUND');
   });
+
+  it('searches find nothing for an order or chat that is not there, and find a real order', async () => {
+    const authData = { apiKey: key };
+    assert.deepEqual(await appTester(App.searches.find_order.operation.perform, { authData, inputData: { number: 'ZAPIERLIVETEST0' } }), []);
+    assert.deepEqual(
+      await appTester(App.searches.find_conversation.operation.perform, { authData, inputData: { conversation_id: '00000000-0000-4000-8000-00000000ffff' } }),
+      [],
+    );
+    // A real order, when the project had one in the last 7 days
+    const [sample] = await appTester(App.triggers.new_order.operation.performList, { authData });
+    const number = sample?.data?.order?.number;
+    if (sample.id.startsWith('00000000-') || !number) {
+      console.log('  no recent order: positive Find Order skipped');
+      return;
+    }
+    const [found] = await appTester(App.searches.find_order.operation.perform, { authData, inputData: { number } });
+    assert.equal(found.number, number);
+    console.log('  Find Order found a recent order');
+  });
 });

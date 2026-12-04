@@ -136,6 +136,9 @@ const updateRecord = (kind) => {
 };
 
 module.exports = {
+  KINDS,
+  recordSample,
+  recordOutput,
   createOrder: createRecord('order'),
   updateOrder: updateRecord('order'),
   createTicket: createRecord('ticket'),
