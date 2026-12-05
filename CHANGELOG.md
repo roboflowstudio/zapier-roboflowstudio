@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Loop guard, always on: New Order, Updated Order, New Ticket, Updated Ticket and New Reply Sent never start from what their own connection made (Platform API and Handled By = the connection's key name; for updates only when that key changed the status; replies sent by that key). The key name is saved when a Zap is turned on; Zaps turned on earlier look it up.
+
 ## 0.0.0 — 2026-12-05
 
 First private version on Zapier (only the owner can use it). Zapier needs an app's first version to be 0.0.0, and each later version needs the one before it; 1.0.0 is kept for the public release.

@@ -47,6 +47,7 @@ API reference: [RoboFlow Studio docs, Public API v1](https://roboflows.studio/do
 ### Notes for Zapier's review
 
 - **D004 (Chat ID has no dropdown):** RoboFlow has no API that lists chats, and a chat ID always comes from a RoboFlow trigger (New Customer Message, New Order and others give **Chat ID**), so the field is mapped, never picked.
+- **Loop guard (always on):** a trigger never starts from something its own connection made: an order or ticket it created, a status it changed, or a reply it sent (RoboFlow marks these with Platform API and the key's name). So "New Order → Create Order" cannot start itself again. To start other Zaps from orders a Zap makes, give those Zaps a connection with a different API key.
 - **Repeat protection:** Send Message, Create Order and Create Ticket have an optional **Run Once Per** field. Mapping the trigger's Event ID makes RoboFlow answer a replay with the first result instead of acting twice (RoboFlow's `Idempotency-Key`, kept 24 hours).
 
 ## Security

@@ -38,7 +38,7 @@ const sign = (body, secret = SECRET, t = Math.floor(Date.now() / 1000)) =>
   `t=${t},v1=${crypto.createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`;
 const delivery = (body, headers) => ({
   authData,
-  subscribeData: { id: HOOK_ID, signing_secret: SECRET },
+  subscribeData: { id: HOOK_ID, signing_secret: SECRET, key_name: 'Zapier' },
   rawRequest: { content: body, headers },
 });
 
@@ -81,9 +81,13 @@ describe('instant triggers (plan 2.4)', () => {
       })
       .matchHeader('authorization', `Bearer ${KEY}`)
       .reply(201, { id: HOOK_ID, signing_secret: SECRET, source: 'zapier', status: 'active' });
+    nock(API).get('/api/engine/v1/me').reply(200, { key: { name: ' Zapier ' } });
     const result = await appTester(op('new_order').performSubscribe, { authData, targetUrl: TARGET });
     assert.deepEqual(sent, { url: TARGET, events: ['order.created'], name: 'Zapier: New Order', source: 'zapier' });
-    assert.deepEqual(result, { id: HOOK_ID, signing_secret: SECRET });
+    assert.deepEqual(result, { id: HOOK_ID, signing_secret: SECRET, key_name: 'Zapier' });
+    // events the loop guard does not look at need no key name
+    nock(API).post('/api/engine/v1/webhooks').reply(201, { id: HOOK_ID, signing_secret: SECRET });
+    assert.deepEqual(await appTester(op('credits_low').performSubscribe, { authData, targetUrl: TARGET }), { id: HOOK_ID, signing_secret: SECRET });
   });
 
   it('shows RoboFlow’s own message when the plan has no room for another connection', async () => {
