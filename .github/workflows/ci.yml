@@ -35,8 +35,9 @@ jobs:
       - name: Run lint
         run: 'npm run lint'
 
-      - name: Run the unit tests
-        run: 'npm test'
+      # Fails when line, branch or function coverage drops below the minimums in package.json
+      - name: Run the unit tests with coverage
+        run: 'npm run test:coverage'
 
       # Same CLI version as zapier-platform-core; no Zapier login in CI, so no server-side style checks
       - name: Validate the app with the Zapier CLI

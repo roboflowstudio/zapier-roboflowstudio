@@ -24,6 +24,7 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test \"test/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" --test-coverage-lines=98 --test-coverage-branches=85 --test-coverage-functions=100 \"test/**/*.test.js\"",
     "test:live": "LIVE=1 node --test test/live.test.js",
     "validate": "zapier-platform validate --without-style"
   },
