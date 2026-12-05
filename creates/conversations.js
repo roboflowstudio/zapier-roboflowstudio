@@ -1,6 +1,7 @@
 'use strict';
 
 const { apiUrl } = require('../lib/http');
+const { RUN_ONCE_FIELD, onceHeaders } = require('../lib/once');
 
 const STAMP = '2026-01-15T10:30:00.000Z';
 const CHAT_ID = '00000000-0000-4000-8000-000000000002';
@@ -31,13 +32,16 @@ const sendMessage = {
     inputFields: [
       conversationField,
       { key: 'text', label: 'Message', type: 'text', required: true, helpText: `Up to ${MAX_TEXT_LENGTH} characters. Text only.` },
+      RUN_ONCE_FIELD,
     ],
     perform: async (z, bundle) => {
       const text = String(bundle.inputData.text ?? '');
       if (text.length > MAX_TEXT_LENGTH) {
         throw new z.errors.Error(`The message is limited to ${MAX_TEXT_LENGTH} characters.`, 'INVALID_MESSAGE', 400);
       }
-      const response = await z.request({ url: chatPath(bundle, 'messages'), method: 'POST', body: { text } });
+      const url = chatPath(bundle, 'messages');
+      const body = { text };
+      const response = await z.request({ url, method: 'POST', body, headers: onceHeaders(bundle, 'send_message', [url, body]) });
       return response.data;
     },
     sample: { status: 'queued', message_id: '00000000-0000-4000-8000-000000000003', created_at: STAMP, conversation_id: CHAT_ID },

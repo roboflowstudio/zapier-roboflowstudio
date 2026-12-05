@@ -1,6 +1,7 @@
 'use strict';
 
 const { apiUrl } = require('../lib/http');
+const { RUN_ONCE_FIELD, onceHeaders } = require('../lib/once');
 const { RECORD_RESERVED, FIELD_PREFIX, loadSheet, inputFieldFor, optionChoices, cellsFrom } = require('../lib/sheets');
 
 const STAMP = '2026-01-15T10:30:00.000Z';
@@ -85,13 +86,15 @@ const createRecord = (kind) => {
           helpText: `Optional: map **Chat ID** from a RoboFlow trigger to link the ${kind} to that chat.`,
         },
         columnFields(kind, true),
+        RUN_ONCE_FIELD,
       ],
       perform: async (z, bundle) => {
         const body = await bodyFrom(z, bundle, kind);
         if (!body.data) body.data = {};
         const chat = String(bundle.inputData.conversation_id ?? '').trim();
         if (chat) body.conversation_id = chat;
-        const response = await z.request({ url: apiUrl(path), method: 'POST', body });
+        const headers = onceHeaders(bundle, `create_${kind}`, body);
+        const response = await z.request({ url: apiUrl(path), method: 'POST', body, headers });
         return response.data;
       },
       sample: recordSample(kind),
