@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.0.0 — 2026-12-05
+
+First private version on Zapier (only the owner can use it). Zapier needs an app's first version to be 0.0.0, and each later version needs the one before it; 1.0.0 is kept for the public release.
 
 - Project set up: app definition, lint, unit tests, Zapier validation in CI, logo. Not on Zapier yet.
 - Sign-in with a RoboFlow API key: checked with `GET /v1/me`, the connection is named after the RoboFlow project, and errors show RoboFlow's own message (a revoked key asks the user to reconnect; the rate limit waits as long as RoboFlow asks). The key is sent only to RoboFlow's API.
