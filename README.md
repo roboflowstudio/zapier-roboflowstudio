@@ -11,9 +11,13 @@
 
 The official [Zapier](https://zapier.com/) app for [RoboFlow Studio](https://roboflows.studio), the AI customer-service platform for WhatsApp, Instagram and Facebook.
 
-> **Status:** in development. The app is not on Zapier yet.
+## Get started
 
-## What it will do
+1. In RoboFlow Studio, open **Integrations → API keys** and create a key.
+2. In Zapier, create a Zap, search for **RoboFlow Studio** as the trigger or action app, and paste the key when Zapier asks you to connect. The connection is named after your RoboFlow project.
+3. Pick a trigger such as **New Order**, test it, and add the steps you need. Turning the Zap on makes RoboFlow send it events; the connection shows on the Integrations page as "Added by Zapier".
+
+## What it does
 
 - **Triggers:** start a Zap the moment an order or ticket is created or updated, a customer writes, a reply is sent, a chat is taken over or handed back, a comment arrives or credits run low. RoboFlow calls Zapier with signed webhooks, so Zaps start within seconds; calls without RoboFlow's signature are ignored.
 - **Actions:** answer a chat, take it over or hand it back, create and update orders and tickets with your own columns, and add or update up to 500 sheet rows at once (all saved, or none). Empty mapped values never wipe what is already in RoboFlow, and **Run Once Per** stops a replayed step from sending a message or making an order twice.
