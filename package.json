@@ -32,7 +32,7 @@
     "zapier-platform-core": "19.3.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.32.0",
+    "@eslint/js": "^10.0.1",
     "eslint": "^9.32.0",
     "globals": "^16.3.0",
     "nock": "^14.0.17"
